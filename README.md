@@ -15,11 +15,11 @@
 
 ---
 
-## ✨ Tentang
+## Tentang
 
-**Meramu Biru** adalah platform puisi digital dengan estetika editorial yang terinspirasi dari cetak fisik. Dibangun untuk memberikan pengalaman membaca puisi yang tenang, intim, dan fokus — jauh dari kebisingan visual.
+**Meramu Biru** adalah platform puisi digital dengan estetika editorial yang terinspirasi dari cetak fisik. Dibangun untuk memberikan pengalaman membaca puisi yang tenang, intim, dan fokus jauh dari kebisingan visual.
 
-## 🎨 Filosofi Desain
+## Filosofi Desain
 
 - **Palet warna biru pastel** sebagai identitas utama
 - **Tipografi editorial** menggunakan Space Grotesk, Crimson Pro, dan Space Mono
@@ -37,7 +37,7 @@
 | **Auth** | Supabase Auth |
 | **Deployment** | Vercel |
 
-## 📁 Struktur Proyek
+## Struktur Proyek
 
 ```
 meramu_biru/
@@ -60,7 +60,7 @@ meramu_biru/
 └── supabase-schema.sql # Skema database
 ```
 
-## 🚀 Memulai
+## Memulai
 
 ### Prasyarat
 
@@ -100,28 +100,14 @@ npm run dev
 
 Buka [http://localhost:3000](http://localhost:3000) di browser.
 
-## 📋 Fitur
+## Fitur
 
-- 📖 **Arsip Puisi** — Daftar puisi dengan tata letak editorial
-- 📝 **Panel Admin** — CRUD puisi (buat, baca, ubah, hapus)
-- 📅 **Ubah Tanggal Publikasi** — Atur tanggal publikasi secara manual
-- 🔐 **Autentikasi** — Login admin dengan Supabase Auth
-- 🛡️ **Row Level Security** — Hanya admin yang dapat mengelola puisi
-- 📱 **Responsif** — Tampil optimal di desktop dan mobile
-
-## 🌐 Deployment
-
-Project ini di-deploy menggunakan [Vercel](https://vercel.com):
-
-1. Import repository dari GitHub
-2. Tambahkan environment variables di Vercel Dashboard
-3. Deploy!
-
-> Setiap push ke branch `main` akan otomatis trigger deployment baru.
-
-## 📄 Lisensi
-
-Hak cipta © 2026 Meramu Biru. Seluruh hak dilindungi.
+- **Arsip Puisi** — Daftar puisi dengan tata letak editorial
+- **Panel Admin** — CRUD puisi (buat, baca, ubah, hapus)
+- **Ubah Tanggal Publikasi** — Atur tanggal publikasi secara manual
+- **Autentikasi** — Login admin dengan Supabase Auth
+- **Row Level Security** — Hanya admin yang dapat mengelola puisi
+- **Responsif** — Tampil optimal di desktop dan mobile
 
 ---
 
