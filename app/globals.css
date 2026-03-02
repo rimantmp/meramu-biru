@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+    --color-background-light: #EBF2FA;
+    --color-bg: #EBF2FA;
+    --color-bg-dark: #0A192F;
+    --color-ink: #0B2D72;
+    --color-accent: #2A6F97;
+    --color-stone: #8E9BAE;
+    --color-surface-hover: #D8E6F3;
+}
+
+@layer base {
+
+    body {
+        background-color: var(--color-bg);
+        color: var(--color-ink);
+        background-attachment: fixed;
+    }
+
+    ::selection {
+        background-color: var(--color-accent);
+        color: var(--color-bg);
+    }
+
+    /* Smooth scrolling for anchor links */
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+@layer utilities {
+    .bg-noise {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 50;
+        opacity: 0.05;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Custom Scrollbar Hide */
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+}

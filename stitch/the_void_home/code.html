@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Void - Kinetic Verse</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;family=Crimson+Pro:ital,wght@0,200..900;1,200..900&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Config -->
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e71313", // Maps to Oxide Red concept
+                        "ink": "#1A1A1A",
+                        "paper": "#F4F3EF",
+                        "stone": "#A8A6A1",
+                        "background-light": "#F4F3EF",
+                        "background-dark": "#221010",
+                    },
+                    fontFamily: {
+                        "display": ["Playfair Display", "serif"], // Mapping Ogg Roman concept to Playfair
+                        "grotesk": ["Space Grotesk", "sans-serif"], // Mapping Neue Haas to Space Grotesk
+                        "body": ["Crimson Pro", "serif"],
+                        "mono": ["Space Mono", "monospace"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "9999px",
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Scrollbar Hide */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Noise Overlay */
+        .bg-noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Custom Cursor */
+        body {
+            cursor: none;
+        }
+        .custom-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 24px;
+            height: 24px;
+            border: 1px solid #1A1A1A;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: difference;
+            transition: transform 0.1s ease, width 0.2s ease, height 0.2s ease;
+        }
+        .custom-cursor.hovering {
+            width: 48px;
+            height: 48px;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: invert(1);
+        }
+
+        /* Hover Line Animation */
+        .poem-card .hover-line {
+            width: 0;
+            transition: width 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .poem-card:hover .hover-line {
+            width: 100vw; 
+        }
+
+        /* Horizontal Scroll Logic Wrapper */
+        .scroll-container {
+            display: flex;
+            flex-direction: row;
+            width: 5000px; /* Massive width */
+            height: 100vh;
+            position: relative;
+            overflow-x: hidden; /* JS will handle movement, or native scroll */
+        }
+
+        /* Mobile Responsive Overrides */
+        @media (max-width: 768px) {
+            .scroll-container {
+                width: 100%;
+                height: auto;
+                flex-direction: column;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+            body {
+                cursor: auto;
+                overflow-y: auto;
+            }
+            .custom-cursor {
+                display: none;
+            }
+            .parallax-bg {
+                position: static !important;
+                transform: none !important;
+                padding: 2rem;
+                font-size: 4rem !important;
+                white-space: normal;
+            }
+            .poem-card {
+                position: relative !important;
+                left: auto !important;
+                top: auto !important;
+                margin: 2rem 1rem;
+                width: auto !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-paper text-ink font-grotesk overflow-hidden antialiased selection:bg-primary selection:text-white">
+<!-- Noise Texture -->
+<div class="bg-noise"></div>
+<!-- Custom Cursor -->
+<div class="custom-cursor border-ink dark:border-white" id="cursor"></div>
+<!-- Fixed Site ID -->
+<div class="fixed top-6 left-8 z-50 mix-blend-difference text-white">
+<h1 class="font-mono text-xs tracking-widest uppercase">Kinetic Verse <span class="opacity-50">[v1.0]</span></h1>
+</div>
+<!-- Fixed Navigation Hint -->
+<div class="fixed bottom-6 right-8 z-50 mix-blend-multiply hidden md:block">
+<span class="font-mono text-[10px] tracking-widest text-stone">SCROLL &gt;&gt;&gt;</span>
+</div>
+<!-- Main Scroll Wrapper -->
+<!-- We use a native horizontal scroll for simplicity in this static output, 
+         but simulating the 'drag/drift' feel often requires JS. 
+         Here we use native overflow-x-scroll with hidden bars. -->
+<main class="w-full h-screen overflow-x-auto overflow-y-hidden no-scrollbar relative" id="main-scroll">
+<div class="scroll-container bg-paper relative">
+<!-- Parallax Background Layer (Conceptually parallax, strictly relative here for demo) -->
+<!-- In a real JS implementation, this would translate slower than the container -->
+<div class="absolute top-1/2 -translate-y-1/2 left-[10vw] z-0 pointer-events-none parallax-bg select-none">
+<h2 class="font-display text-[18vw] leading-none text-stone/20 whitespace-nowrap tracking-tighter">
+                    POETRY IS SILENCE
+                </h2>
+</div>
+<!-- Poem Card 1: The Silence -->
+<article class="poem-card group absolute top-[20vh] left-[15vw] w-[400px] z-10 cursor-pointer">
+<!-- Decorative Line (Left to edge) -->
+<div class="hover-line absolute top-6 right-full h-[1px] bg-primary group-hover:bg-primary"></div>
+<div class="relative pl-6 border-l border-transparent group-hover:border-primary transition-colors duration-300">
+<span class="font-mono text-[10px] text-stone block mb-2">01.10.23</span>
+<h3 class="font-grotesk text-5xl font-bold uppercase leading-[0.9] mb-4 text-ink group-hover:text-primary transition-colors duration-300">
+                        The<br/>Silence
+                    </h3>
+<p class="font-body italic text-lg text-ink/80 leading-relaxed max-w-xs">
+                        "We built a cathedral out of static,<br/>
+                        worshipping the space between signals..."
+                    </p>
+<div class="mt-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-2 group-hover:translate-y-0">
+<span class="font-mono text-[10px] border-b border-primary text-primary pb-0.5">READ ENTRY</span>
+</div>
+</div>
+</article>
+<!-- Poem Card 2: Iron Lung -->
+<article class="poem-card group absolute top-[55vh] left-[45vw] w-[380px] z-10 cursor-pointer">
+<!-- Decorative Line (Right to edge) -->
+<div class="hover-line absolute top-6 left-full h-[1px] bg-primary"></div>
+<div class="relative pl-6 border-l border-transparent group-hover:border-primary transition-colors duration-300">
+<span class="font-mono text-[10px] text-stone block mb-2">12.04.23</span>
+<h3 class="font-grotesk text-5xl font-bold uppercase leading-[0.9] mb-4 text-ink group-hover:text-primary transition-colors duration-300">
+                        Iron<br/>Lung
+                    </h3>
+<p class="font-body italic text-lg text-ink/80 leading-relaxed max-w-xs">
+                        "Breathing is just a rhythm we borrowed,<br/>
+                        a tempo set by the machines we love..."
+                    </p>
+<div class="mt-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-2 group-hover:translate-y-0">
+<span class="font-mono text-[10px] border-b border-primary text-primary pb-0.5">READ ENTRY</span>
+</div>
+</div>
+</article>
+<!-- Small Detail Element -->
+<div class="absolute top-[15vh] left-[60vw] z-0 pointer-events-none hidden md:block">
+<span class="font-mono text-[200px] text-stone/10 leading-none select-none">02</span>
+</div>
+<!-- Poem Card 3: Static Noise -->
+<article class="poem-card group absolute top-[15vh] left-[75vw] w-[420px] z-10 cursor-pointer">
+<!-- Decorative Line -->
+<div class="hover-line absolute top-6 right-full h-[1px] bg-primary"></div>
+<div class="relative pl-6 border-l border-transparent group-hover:border-primary transition-colors duration-300">
+<span class="font-mono text-[10px] text-stone block mb-2">05.05.23</span>
+<h3 class="font-grotesk text-5xl font-bold uppercase leading-[0.9] mb-4 text-ink group-hover:text-primary transition-colors duration-300">
+                        Static<br/>Noise
+                    </h3>
+<p class="font-body italic text-lg text-ink/80 leading-relaxed max-w-xs">
+                        "The white noise of the universe<br/>
+                        is just God clearing his throat..."
+                    </p>
+<div class="mt-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-2 group-hover:translate-y-0">
+<span class="font-mono text-[10px] border-b border-primary text-primary pb-0.5">READ ENTRY</span>
+</div>
+</div>
+</article>
+<!-- Poem Card 4: Digital Ghost -->
+<article class="poem-card group absolute top-[60vh] left-[110vw] w-[350px] z-10 cursor-pointer">
+<div class="hover-line absolute top-6 left-full h-[1px] bg-primary"></div>
+<div class="relative pl-6 border-l border-transparent group-hover:border-primary transition-colors duration-300">
+<span class="font-mono text-[10px] text-stone block mb-2">08.11.23</span>
+<h3 class="font-grotesk text-5xl font-bold uppercase leading-[0.9] mb-4 text-ink group-hover:text-primary transition-colors duration-300">
+                        Digital<br/>Ghost
+                    </h3>
+<p class="font-body italic text-lg text-ink/80 leading-relaxed max-w-xs">
+                        "Haunting the servers,<br/>
+                        a specter of lost data..."
+                    </p>
+<div class="mt-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-2 group-hover:translate-y-0">
+<span class="font-mono text-[10px] border-b border-primary text-primary pb-0.5">READ ENTRY</span>
+</div>
+</div>
+</article>
+<!-- Image/Visual Break -->
+<div class="absolute top-[30vh] left-[140vw] w-[400px] aspect-[3/4] z-0 opacity-80 grayscale mix-blend-multiply pointer-events-none hidden md:block">
+<div class="w-full h-full bg-gradient-to-b from-stone/20 to-stone/5 relative overflow-hidden">
+<!-- Abstract Geometric Shape CSS -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] border border-stone/30 rotate-45"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[60%] border border-stone/30 -rotate-12"></div>
+</div>
+<span class="absolute -bottom-8 left-0 font-mono text-xs text-stone tracking-widest">FIGURE_01: VOID_STRUCTURE</span>
+</div>
+<!-- Poem Card 5: The Echo -->
+<article class="poem-card group absolute top-[25vh] left-[170vw] w-[400px] z-10 cursor-pointer">
+<div class="hover-line absolute top-6 right-full h-[1px] bg-primary"></div>
+<div class="relative pl-6 border-l border-transparent group-hover:border-primary transition-colors duration-300">
+<span class="font-mono text-[10px] text-stone block mb-2">14.02.24</span>
+<h3 class="font-grotesk text-5xl font-bold uppercase leading-[0.9] mb-4 text-ink group-hover:text-primary transition-colors duration-300">
+                        The<br/>Echo
+                    </h3>
+<p class="font-body italic text-lg text-ink/80 leading-relaxed max-w-xs">
+                        "It returns to us,<br/>
+                        not as sound, but as memory..."
+                    </p>
+<div class="mt-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-2 group-hover:translate-y-0">
+<span class="font-mono text-[10px] border-b border-primary text-primary pb-0.5">READ ENTRY</span>
+</div>
+</div>
+</article>
+<!-- Terminus -->
+<div class="absolute top-0 right-0 h-full flex items-center pr-40 pl-20 bg-gradient-to-r from-transparent to-paper/50">
+<h2 class="font-mono text-[200px] leading-none text-primary/80 tracking-tighter">FIN.</h2>
+</div>
+</div>
+</main>
+<!-- JS for Cursor & Horizontal Scroll Behavior -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cursor = document.getElementById('cursor');
+            const mainScroll = document.getElementById('main-scroll');
+            const cards = document.querySelectorAll('.poem-card');
+
+            // Custom Cursor Logic
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+
+            // Hover States
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
+                card.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
+            });
+
+            // Horizontal Scroll on Wheel (Desktop Only)
+            mainScroll.addEventListener('wheel', (evt) => {
+                if (window.innerWidth > 768) {
+                    evt.preventDefault();
+                    mainScroll.scrollLeft += evt.deltaY;
+                }
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Whisper - Kinetic Verse</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e71313", 
+                        "ink": "#1A1A1A",
+                        "paper": "#F4F3EF",
+                        "stone": "#A8A6A1",
+                        "oxide": "#C13838",
+                        "background-light": "#F4F3EF",
+                        "background-dark": "#221010",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "serif": ["Crimson Pro", "serif"],
+                        "mono": ["Space Mono", "monospace"],
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Justify Logic for huge text */
+        .text-justify-last-center {
+            text-align: justify;
+            text-align-last: center;
+        }
+        
+        /* Simulating the underlying page content for the 'overlay' effect */
+        .underlying-content {
+            background-image: radial-gradient(#A8A6A1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-ink font-display overflow-hidden relative min-h-screen">
+<!-- Mock Background Content (The Void) to demonstrate transparency/blur -->
+<div aria-hidden="true" class="absolute inset-0 z-0 underlying-content opacity-30 pointer-events-none">
+<!-- Abstract shapes to suggest content behind -->
+<div class="absolute top-[20%] left-[10%] w-64 h-64 bg-stone/20 rounded-full blur-3xl"></div>
+<div class="absolute bottom-[20%] right-[10%] w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
+<h1 class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[20vw] font-bold text-stone/10 whitespace-nowrap pointer-events-none select-none">POETRY</h1>
+</div>
+<!-- THE WHISPER (Overlay) -->
+<!-- Utilizing backdrop-blur-md to create the frosted glass effect requested -->
+<div class="relative z-50 flex h-screen w-full flex-col bg-background-light/95 backdrop-blur-[10px] dark:bg-background-dark/95">
+<!-- Header / Close Button -->
+<div class="w-full flex justify-between items-start p-8 md:p-12">
+<!-- Branding ID -->
+<div class="font-mono text-xs tracking-widest uppercase text-stone mt-2">
+                [ ABOUT_MODAL::01 ]
+            </div>
+<!-- Close Trigger -->
+<button aria-label="Close Modal" class="group relative flex items-center justify-center w-16 h-16 md:w-20 md:h-20 hover:scale-105 transition-transform duration-300 focus:outline-none">
+<span class="material-symbols-outlined text-[64px] font-light text-ink group-hover:text-primary transition-colors duration-300">
+                    close
+                </span>
+</button>
+</div>
+<!-- Main Content: Manifesto -->
+<div class="flex-1 flex flex-col justify-center items-center px-6 md:px-20 lg:px-40 max-w-[1400px] mx-auto w-full">
+<div class="flex flex-col w-full relative">
+<!-- Decorative Label -->
+<div class="flex items-center gap-4 mb-8 md:mb-12">
+<div class="h-[1px] w-12 bg-primary"></div>
+<h4 class="text-primary text-xs md:text-sm font-mono tracking-[0.2em] uppercase">Manifesto</h4>
+</div>
+<!-- The Statement -->
+<h2 class="text-ink text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[0.9] tracking-tight uppercase text-left md:text-justify md:text-justify-last-center break-words selection:bg-primary selection:text-white">
+                    We build <span class="italic font-serif font-normal text-oxide">silence</span> in a noisy web. Poetry is not content; it is <span class="text-transparent bg-clip-text bg-gradient-to-r from-ink to-stone/80">architecture.</span>
+</h2>
+<!-- Sub-text / Philosophy -->
+<div class="mt-12 md:mt-16 flex justify-center w-full">
+<p class="font-serif text-lg md:text-2xl text-stone italic max-w-2xl text-center leading-relaxed">
+                        "Kinetic Verse breaks the static blog mold, transforming poems into a melancholic, horizontal-scrolling installation where typography breathes and silence has weight."
+                    </p>
+</div>
+</div>
+</div>
+<!-- Footer / Credits -->
+<div class="w-full px-6 md:px-12 pb-8 md:pb-12 mt-auto">
+<!-- Architectural Divider -->
+<div class="w-full h-[1px] bg-ink/10 mb-6"></div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 font-mono text-xs md:text-sm tracking-wide">
+<!-- Col 1: Design Credit -->
+<div class="flex flex-col gap-2 group cursor-default">
+<span class="text-stone uppercase text-[10px]">Design</span>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+<span class="text-ink font-bold">STUDIO VOID</span>
+</div>
+</div>
+<!-- Col 2: Code Credit -->
+<div class="flex flex-col gap-2 group cursor-default">
+<span class="text-stone uppercase text-[10px]">Code</span>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+<span class="text-ink font-bold">KINETIC LABS</span>
+</div>
+</div>
+<!-- Col 3: Typeface Info -->
+<div class="flex flex-col gap-2 md:col-start-4 justify-start md:justify-self-end text-left md:text-right">
+<span class="text-stone uppercase text-[10px]">Version</span>
+<span class="text-ink">v.1.0.4 [BETA]</span>
+</div>
+</div>
+</div>
+</div>
+</body></html>
